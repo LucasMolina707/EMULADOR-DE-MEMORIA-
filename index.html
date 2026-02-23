@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emulador Avanzado de Memoria | Lucas Molina</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Emulador de Gestión de Memoria (Re-mapeo Dinámico)</h1>
+        <div class="metrics-panel">
+            <div class="metric">
+                <div class="metric-header">
+                    <span>Ocupada (Azul)</span>
+                    <span id="val-occupied">0 MB (0%)</span>
+                </div>
+                <div class="progress-bar"><div id="bar-occupied" class="fill blue"></div></div>
+            </div>
+            <div class="metric">
+                <div class="metric-header">
+                    <span>Libre Disponible (Dorado)</span>
+                    <span id="val-free">512 MB (100%)</span>
+                </div>
+                <div class="progress-bar"><div id="bar-free" class="fill gold"></div></div>
+            </div>
+            <div class="metric">
+                <div class="metric-header">
+                    <span>Desperdiciada (Terracota)</span>
+                    <span id="val-wasted">0 MB (0%)</span>
+                </div>
+                <div class="progress-bar"><div id="bar-wasted" class="fill terracotta"></div></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="controls">
+            <div class="control-group">
+                <h3>Hardware y Algoritmo</h3>
+                <div class="btn-group">
+                    <button id="btn-add-ram" class="btn-hardware">+ Añadir RAM (512MB)</button>
+                    <button id="btn-rm-ram" class="btn-hardware">- Quitar RAM (512MB)</button>
+                </div>
+                <select id="algo-select">
+                    <option value="first">Primer Ajuste (Contigua)</option>
+                    <option value="next">Siguiente Ajuste (Contigua)</option>
+                    <option value="best">Mejor Ajuste (Contigua)</option>
+                    <option value="worst">Peor Ajuste (Contigua)</option>
+                    <option value="paging">Paginación (No Contigua)</option>
+                    <option value="segmentation">Segmentación (No Contigua)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <h3>Lanzar Proceso (Máx 10)</h3>
+                <select id="process-select"></select>
+                <input type="number" id="process-size" placeholder="Tamaño en MB" min="1">
+                <button id="btn-add-process" class="btn-action">Ejecutar Proceso</button>
+            </div>
+        </section>
+
+        
+
+        <section class="theory-panel">
+            <h3>Teoría: <span id="theory-title">Primer Ajuste</span></h3>
+            <p id="theory-text"><strong>Definición:</strong> Asigna el primer bloque de memoria libre que sea lo suficientemente grande.<br><strong>Tipo:</strong> Contigua.<br><strong>Estado del residuo:</strong> El espacio sobrante se considera <em>Disponible para usar</em>.</p>
+        </section>
+
+        <section class="ram-rack-container">
+            <h3>Rack de Servidores de Memoria (<span id="total-ram-display">512</span> MB)</h3>
+            <div id="ram-rack" class="ram-rack">
+                </div>
+        </section>
+
+        <section class="history-panel">
+            <h3>Historial de Procesos</h3>
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Tamaño (MB)</th>
+                        <th>Algoritmo</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Desarrollado por: Lucas Molina</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
